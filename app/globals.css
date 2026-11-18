@@ -1,0 +1,138 @@
+/*
+ * ドット風の日本語フォント「DotGothic16」を Google Fonts から読み込む。
+ * （@import は CSS ファイルのいちばん上に書くきまり）
+ * インターネットにつながらないときは、パソコンに入っているフォントで表示される。
+ */
+@import url("https://fonts.googleapis.com/css2?family=DotGothic16&display=swap");
+
+/* ============================================================
+ *  サイト全体に効く CSS
+ *  色はここの「CSS 変数」で一括管理しています。
+ *  たとえば --color-accent を変えると、サイト中のアクセント色がまとめて変わります。
+ * ============================================================ */
+
+:root {
+  --color-bg: #fbf7f0; /* 背景 */
+  --color-card: #ffffff; /* カード */
+  --color-ink: #2b2b2b; /* 文字・ふち */
+  --color-subtle: #6b6b6b; /* うすい文字 */
+  --color-accent: #e2674a; /* アクセント（ミナの服・強調） */
+  --color-accent-light: #f6c3b5;
+  --color-accent-text: #b8452c; /* 文字に使うアクセント色（白い背景でも読みやすい濃さ） */
+  --color-teal: #2a9d8f; /* 2つ目のアクセント */
+  --color-alert: #d62f2f; /* 「使用中」など */
+  --color-muted: #c7c0b4; /* 目立たせないグラフの色 */
+  --color-dim-text: #767676; /* まだ読んでいない段落の文字（白い背景で 4.5:1 ぎりぎりの薄さ） */
+
+  /* フォント */
+  --font-pixel:
+    "DotGothic16", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo,
+    sans-serif;
+
+  /* ドット絵風のかげ（ぼかさず、ずらすだけ） */
+  --pixel-shadow: 4px 4px 0 var(--color-ink);
+}
+
+/* ---------- リセット（ブラウザごとの差をなくす） ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  /* 方眼紙のような、うすいドットの格子もよう */
+  background-image:
+    linear-gradient(rgb(0 0 0 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(0 0 0 / 0.035) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--color-ink);
+  font-family: var(--font-pixel);
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 400; /* ドットフォントは太字にしないほうがきれい */
+}
+
+/* ---------- 章の見出し ---------- */
+.chapter {
+  text-align: center;
+  padding: 8rem 1rem 0;
+}
+
+.chapter-number {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  margin-bottom: 0.75rem;
+  background: var(--color-accent-text);
+  color: #ffffff;
+  letter-spacing: 0.15em;
+  box-shadow: var(--pixel-shadow);
+}
+
+.chapter-title {
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
+
+/* ---------- 読み進みバー ----------
+ * animation-timeline: scroll() …「ページをどこまでスクロールしたか」に合わせて
+ * アニメーションが進む、新しい CSS の機能です。JavaScript はいりません。
+ */
+.progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0; /* 上・左右にぴったり */
+    height: 8px;
+    /* ブロックが並んだような見た目にする */
+    background: repeating-linear-gradient(
+      90deg,
+      var(--color-accent) 0 12px,
+      transparent 12px 16px
+    );
+    transform-origin: left;
+    z-index: 10;
+    animation: grow steps(40);
+    animation-timeline: scroll();
+  }
+
+  @keyframes grow {
+    from {
+      scale: 0 1;
+    }
+    to {
+      scale: 1 1;
+    }
+  }
+}
+
+/* ---------- 動きを減らしたい人への配慮 ----------
+ * OS の設定で「視差効果を減らす」などをオンにしている人には、アニメーションを止める。
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .progress {
+    display: none;
+  }
+}
