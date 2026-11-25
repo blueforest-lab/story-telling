@@ -2,37 +2,48 @@
  * トップページ（http://localhost:3000/ で表示されるページ）。
  *
  * ページ全体の「目次」のような役割です。
- * 各パートの中身は components/ フォルダの部品に任せ、ここでは並べる順番だけを決めています。
+ * Google ドキュメントまたは data/story.ts からデータを読み込み、各パーツへ渡します。
  */
+import type { Metadata } from "next";
 import Hero from "@/components/Hero/Hero";
 import StorySection from "@/components/StorySection";
 import DataSection from "@/components/DataSection";
 import ToiletChecker from "@/components/ToiletChecker/ToiletChecker";
 import Ending from "@/components/Ending/Ending";
-import { chapters } from "@/data/story";
+import { getStoryData } from "@/lib/googleDocStory";
 
-export default function Home() {
+export async function generateMetadata(): Promise<Metadata> {
+  const story = await getStoryData();
+  return {
+    title: story.hero.title.join(""),
+    description: story.hero.lead,
+  };
+}
+
+export default async function Home() {
+  const story = await getStoryData();
+
   return (
     <>
       {/* 画面上部の読み進みバー（CSS だけで動く。globals.css を参照） */}
       <div className="progress" aria-hidden="true" />
 
-      <Hero />
+      <Hero hero={story.hero} />
 
       <main>
         {/* 1. 物語 */}
-        <ChapterTitle number={chapters.story.number} title={chapters.story.title} />
-        <StorySection />
+        <ChapterTitle number={story.chapters.story.number} title={story.chapters.story.title} />
+        <StorySection label={story.chapters.story.label} steps={story.storySteps} />
 
         {/* 2. データ */}
-        <ChapterTitle number={chapters.data.number} title={chapters.data.title} />
-        <DataSection />
+        <ChapterTitle number={story.chapters.data.number} title={story.chapters.data.title} />
+        <DataSection label={story.chapters.data.label} steps={story.dataSteps} />
 
         {/* 3. 体験 */}
-        <ToiletChecker />
+        <ToiletChecker explore={story.explore} hotspots={story.hotspots} />
 
         {/* 4. おわりに */}
-        <Ending />
+        <Ending ending={story.ending} credits={story.credits} />
       </main>
     </>
   );

@@ -91,6 +91,8 @@ export type DataStep = {
   chartTitle: string;
   unit: string;
   bars: BarItem[];
+  /** 出典や注記。未指定のときは「※ 仮の数字です」を表示する */
+  note?: string;
 };
 
 export const dataSteps: DataStep[] = [
@@ -205,4 +207,28 @@ export const ending = {
 export const credits = {
   note: "この作品はフィクションです。登場する人物・施設・数字はすべて架空のもので、実際の調査結果ではありません。",
   madeBy: "制作：○○チーム",
+};
+
+/** サイト全体の文章・数字データの型（外部ドキュメント読込でも同じ形を使う） */
+export type StoryData = {
+  hero: typeof hero;
+  chapters: typeof chapters;
+  storySteps: StoryStep[];
+  dataSteps: DataStep[];
+  explore: typeof explore;
+  hotspots: Hotspot[];
+  ending: typeof ending;
+  credits: typeof credits;
+};
+
+/** 外部ドキュメントが未設定・取得失敗のときに使う初期データ */
+export const defaultStoryData: StoryData = {
+  hero,
+  chapters,
+  storySteps,
+  dataSteps,
+  explore,
+  hotspots,
+  ending,
+  credits,
 };

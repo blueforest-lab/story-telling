@@ -6,14 +6,26 @@
  */
 import ScrollySection from "@/components/ScrollySection/ScrollySection";
 import Stage from "@/components/Stage/Stage";
-import { chapters, storySteps } from "@/data/story";
+import {
+  chapters as defaultChapters,
+  storySteps as defaultStorySteps,
+  type StoryStep,
+} from "@/data/story";
 
-export default function StorySection() {
+type Props = {
+  label?: string;
+  steps?: StoryStep[];
+};
+
+export default function StorySection({
+  label = defaultChapters.story.label,
+  steps = defaultStorySteps,
+}: Props) {
   return (
     <ScrollySection
-      label={chapters.story.label}
-      steps={storySteps.map((s) => s.text)}
-      renderGraphic={(i) => <Stage step={storySteps[i]} />}
+      label={label}
+      steps={steps.map((s) => s.text)}
+      renderGraphic={(i) => <Stage step={steps[i] ?? steps[0]} />}
     />
   );
 }
