@@ -5,14 +5,26 @@
  */
 import ScrollySection from "@/components/ScrollySection/ScrollySection";
 import BarChart from "@/components/BarChart/BarChart";
-import { chapters, dataSteps } from "@/data/story";
+import {
+  chapters as defaultChapters,
+  dataSteps as defaultDataSteps,
+  type DataStep,
+} from "@/data/story";
 
-export default function DataSection() {
+type Props = {
+  label?: string;
+  steps?: DataStep[];
+};
+
+export default function DataSection({
+  label = defaultChapters.data.label,
+  steps = defaultDataSteps,
+}: Props) {
   return (
     <ScrollySection
-      label={chapters.data.label}
-      steps={dataSteps.map((s) => s.text)}
-      renderGraphic={(i) => <BarChart data={dataSteps[i]} />}
+      label={label}
+      steps={steps.map((s) => s.text)}
+      renderGraphic={(i) => <BarChart data={steps[i] ?? steps[0]} />}
     />
   );
 }

@@ -9,14 +9,27 @@
  *   foundIds   … これまでに押した場所の一覧（「5つ中◯つ発見」に使う）
  */
 import { useState } from "react";
-import { explore, hotspots } from "@/data/story";
+import {
+  explore as defaultExplore,
+  hotspots as defaultHotspots,
+  type Hotspot,
+  type StoryData,
+} from "@/data/story";
 import styles from "./ToiletChecker.module.css";
 
 // 見取り図の大きさ（ドット）。data/story.ts の x, y はこの大きさが基準
 const W = 100;
 const H = 75;
 
-export default function ToiletChecker() {
+type Props = {
+  explore?: StoryData["explore"];
+  hotspots?: Hotspot[];
+};
+
+export default function ToiletChecker({
+  explore = defaultExplore,
+  hotspots = defaultHotspots,
+}: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [foundIds, setFoundIds] = useState<string[]>([]);
 

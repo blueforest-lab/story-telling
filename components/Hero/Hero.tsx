@@ -4,17 +4,17 @@
  * 動きは CSS だけで付けているため、JavaScript はいりません。
  */
 import Mina from "@/components/Mina/Mina";
-import { hero } from "@/data/story";
+import { hero as defaultHero, type StoryData } from "@/data/story";
 import styles from "./Hero.module.css";
 
-export default function Hero() {
+export default function Hero({ hero = defaultHero }: { hero?: StoryData["hero"] }) {
   return (
     <header className={styles.hero}>
       <div className={styles.inner}>
         <p className={styles.kicker}>{hero.kicker}</p>
         <h1 className={styles.title}>
-          {hero.title.map((part) => (
-            <span key={part} className={styles.titlePart}>
+          {hero.title.map((part, i) => (
+            <span key={`${part}-${i}`} className={styles.titlePart}>
               {part}
             </span>
           ))}

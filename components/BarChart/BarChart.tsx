@@ -7,7 +7,7 @@ import type { DataStep } from "@/data/story";
 import styles from "./BarChart.module.css";
 
 export default function BarChart({ data }: { data: DataStep }) {
-  const max = Math.max(...data.bars.map((bar) => bar.value));
+  const max = Math.max(0, ...data.bars.map((bar) => bar.value));
 
   return (
     <figure className={styles.chart}>
@@ -15,15 +15,15 @@ export default function BarChart({ data }: { data: DataStep }) {
 
       {/* <ul> で並べると、読み上げソフトでも「項目がいくつあるか」が伝わる */}
       <ul className={styles.list}>
-        {data.bars.map((bar) => (
-          <li key={bar.label} className={styles.row}>
+        {data.bars.map((bar, i) => (
+          <li key={`${bar.label}-${i}`} className={styles.row}>
             <span className={styles.label}>{bar.label}</span>
             <span className={styles.track}>
               <span
                 className={styles.bar}
                 data-highlight={bar.highlight ?? false}
-                // 割合（0〜1）を CSS 変数 --ratio として渡し、幅は CSS 側で計算する
-                style={{ "--ratio": bar.value / max } as CSSProperties}
+                // 割合（0〜1）を CSS 変数 --ratio として渡し、幅は CSS 側で計算する（0除算を防止）
+                style={{ "--ratio": max > 0 ? Math.max(0, bar.value) / max : 0 } as CSSProperties}
               />
             </span>
             <span className={styles.value}>
@@ -34,7 +34,7 @@ export default function BarChart({ data }: { data: DataStep }) {
         ))}
       </ul>
 
-      <p className={styles.note}>※ 仮の数字です</p>
+      <p className={styles.note}>{data.note ?? "※ 仮の数字です"}</p>
     </figure>
   );
 }
