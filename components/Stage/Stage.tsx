@@ -20,7 +20,7 @@ const W = 160; // キャンバスの横幅（ドット）
 const H = 120; // キャンバスの高さ（ドット）
 const FLOOR = 100; // 床の高さ（y座標）
 
-/** 場面ごとの、ミナの位置（左端の x）と表情 */
+/** 場面ごとの、ユナの位置（左端の x）と表情 */
 const minaByScene = {
   mall: { x: 56, mood: "happy" },
   sign: { x: 36, mood: "normal" },
@@ -153,7 +153,7 @@ export default function Stage({ step }: { step: StoryStep }) {
       ))}
       <rect y={FLOOR} width={W} height={1} fill="#b8aa95" />
 
-      {/* ========== ミナ（全場面共通・場面に合わせて動く） ========== */}
+      {/* ========== ユナ（全場面共通・場面に合わせて動く） ========== */}
       <Mina x={mina.x} y={FLOOR} mood={mood} />
     </svg>
   );
