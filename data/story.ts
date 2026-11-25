@@ -204,5 +204,5 @@ export const ending = {
 
 export const credits = {
   note: "この作品はフィクションです。登場する人物・施設・数字はすべて架空のもので、実際の調査結果ではありません。",
-  madeBy: "制作：○○チーム",
+  madeBy: "制作：blueforest-lab",
 };
