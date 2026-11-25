@@ -3,7 +3,6 @@
  * "use client" がないので「サーバーコンポーネント」です。
  * 動きは CSS だけで付けているため、JavaScript はいりません。
  */
-import Mina from "@/components/Mina/Mina";
 import { hero } from "@/data/story";
 import styles from "./Hero.module.css";
 
@@ -21,7 +20,11 @@ export default function Hero() {
         </h1>
         <p className={styles.lead}>{hero.lead}</p>
 
-        <img src="/toilet.jpg" alt="トイレイメージ" className={styles.art} aria-hidden="true" />
+        {/* 2枚の画像を横並びで表示 */}
+        <div className={styles.artRow}>
+          <img src="/yuna.jpg" alt="車いすのユナ" className={styles.artImage} />
+          <img src="/toilet.jpg" alt="車いす対応トイレ" className={styles.artImage} aria-hidden="true" />
+        </div>
 
         <p className={styles.scroll}>
           ▼ スクロールして読む
