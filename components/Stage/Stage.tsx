@@ -12,30 +12,31 @@
  */
 import type { StoryStep } from "@/data/story";
 import { clockSprite, personSprite, toiletSprite, wheelchairIcon } from "@/data/sprites";
-import Mina, { type Mood } from "@/components/Mina/Mina";
 import PixelSprite from "@/components/PixelSprite";
 import styles from "./Stage.module.css";
+
+// ユナ画像の表示サイズ（ドット単位）
+const YUNA_W = 28; // 横幅
+const YUNA_H = 36; // 縦幅（床に合わせて調整）
 
 const W = 160; // キャンバスの横幅（ドット）
 const H = 120; // キャンバスの高さ（ドット）
 const FLOOR = 100; // 床の高さ（y座標）
 
-/** 場面ごとの、ユナの位置（左端の x）と表情 */
+/** 場面ごとの、ユナの位置（左端の x） */
 const minaByScene = {
-  mall: { x: 56, mood: "happy" },
-  sign: { x: 36, mood: "normal" },
-  walk: { x: 124, mood: "normal" },
-  waiting: { x: 46, mood: "normal" },
-  inside: { x: 56, mood: "worried" },
-} satisfies Record<string, { x: number; mood: Mood }>;
+  mall:    { x: 56 },
+  sign:    { x: 36 },
+  walk:    { x: 124 },
+  waiting: { x: 46 },
+  inside:  { x: 56 },
+} satisfies Record<string, { x: number }>;
 
 export default function Stage({ step }: { step: StoryStep }) {
   const { scene } = step;
   const minutes = step.minutes ?? 0;
 
-  // 15分以上待ったら、困った顔にする
   const mina = minaByScene[scene];
-  const mood: Mood = scene === "waiting" && minutes >= 15 ? "worried" : mina.mood;
 
   // 「この場面のときに見せる」を判定する小さな関数
   const show = (...scenes: StoryStep["scene"][]) => scenes.includes(scene);
@@ -154,7 +155,14 @@ export default function Stage({ step }: { step: StoryStep }) {
       <rect y={FLOOR} width={W} height={1} fill="#b8aa95" />
 
       {/* ========== ユナ（全場面共通・場面に合わせて動く） ========== */}
-      <Mina x={mina.x} y={FLOOR} mood={mood} />
+      {/* yuna.jpg をドット絵の代わりに SVG <image> タグで表示する */}
+      <image
+        href="/yuna.jpg"
+        x={mina.x}
+        y={FLOOR - YUNA_H}
+        width={YUNA_W}
+        height={YUNA_H}
+      />
     </svg>
   );
 }
