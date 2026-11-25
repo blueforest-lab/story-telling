@@ -7,7 +7,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "トイレは、ひとつだけ。",
-  description: "車いすで暮らす高校生・ユナの、トイレをめぐる小さな冒険の物語。",
+  description: "車いすで暮らす大学生・ユナの、トイレをめぐる小さな冒険の物語。",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
