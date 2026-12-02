@@ -1,16 +1,17 @@
 /**
  * トップページ（http://localhost:3000/ で表示されるページ）。
  *
- * ページ全体の「目次」のような役割です。
+ * ページ全体の「目次」のような役割です。章(sections/ の中)を上から順に並べます。
+ * ここを編集するのは統合担当だけです。
  * Google ドキュメントまたは data/story.ts からデータを読み込み、各パーツへ渡します。
  */
 import type { Metadata } from "next";
-import Hero from "@/components/Hero/Hero";
-import StorySection from "@/components/StorySection";
-import DataSection from "@/components/DataSection";
-import ToiletChecker from "@/components/ToiletChecker/ToiletChecker";
-import Ending from "@/components/Ending/Ending";
-import { getStoryData } from "@/lib/googleDocStory";
+import Hero from "@/sections/00-hero/Hero";
+import StorySection from "@/sections/01-story/StorySection";
+import DataSection from "@/sections/02-data/DataSection";
+import ToiletChecker from "@/sections/03-explore/ToiletChecker/ToiletChecker";
+import Ending from "@/sections/04-ending/Ending";
+import { getStoryData } from "@/lib/googleDoc/googleDocStory";
 
 export async function generateMetadata(): Promise<Metadata> {
   const story = await getStoryData();
@@ -30,7 +31,7 @@ export default async function Home() {
 
       <Hero hero={story.hero} />
 
-      <main>
+      <main id="main">
         {/* 1. 物語 */}
         <ChapterTitle number={story.chapters.story.number} title={story.chapters.story.title} />
         <StorySection label={story.chapters.story.label} steps={story.storySteps} />

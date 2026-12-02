@@ -1,0 +1,16 @@
+.box {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: var(--space-1);
+  margin: var(--space-6) auto;
+  max-width: var(--w-wide);
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius);
+  background: repeating-linear-gradient(-45deg, transparent 0 10px, rgb(0 0 0 / 0.025) 10px 20px);
+  color: var(--color-fg-muted);
+  padding: var(--space-5);
+}
+.owner {
+  font-size: var(--fs-sm);
+}

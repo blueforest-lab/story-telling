@@ -1,0 +1,35 @@
+.step {
+  min-height: 45svh; /* 次の段落までの間隔(svh = スマホのアドレスバーを除いた画面の高さ) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 900px) {
+  .step {
+    min-height: 80vh;
+  }
+}
+.card {
+  max-width: 28rem;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: var(--color-fg-subtle); /* 読んでいない段落は文字を薄く */
+  transition: color var(--duration) var(--ease);
+}
+.card :global(p + p) {
+  margin-top: 1em;
+}
+.card[data-variant="card"] {
+  padding: 1.25rem 1.5rem;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.step[data-active="true"] .card {
+  color: var(--color-fg);
+}
+@media (min-width: 900px) {
+  .card {
+    font-size: 1.1rem;
+  }
+}

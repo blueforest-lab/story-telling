@@ -1,0 +1,102 @@
+/*
+ * キットのデザイントークン(色・文字・余白などの共通設定)
+ * ------------------------------------------------------------
+ * components/kit/ の部品は、色や大きさを直接書かず、必ずここの変数を使います。
+ * ここにあるのは「どのテーマでも使える標準の値」です。
+ * このサイトの見た目(ドット絵風)は styles/theme-pixel.css で上書きしています。
+ *
+ * 読み込む順番(app/layout.tsx):tokens.css → globals.css → theme-pixel.css
+ * 後から読み込んだものが優先されます。
+ */
+:root {
+  /* ---- 基本色 ---- */
+  --color-bg: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-fg: #1f1f1f;
+  --color-fg-muted: #5c5c5c;
+  --color-fg-subtle: #767676;
+  --color-border: #e2dfd8;
+  --color-accent: #d55e00;
+  --color-accent-strong: #a64a00; /* 文字に使うアクセント色(白地で 4.5:1 以上) */
+  --color-link: #0060a0;
+  --color-focus: #0072b2;
+  --color-panel: #f1eee7; /* 少し色の付いた面(フッター・章の区切りなど) */
+
+  /* ---- 系列色(グラフ・強調で使う。番号で指定:color={1} など) ---- */
+  --series-1: #d55e00;
+  --series-2: #0072b2;
+  --series-3: #009e73;
+  --series-4: #cc79a7;
+  --series-5: #e69f00;
+  --series-6: #56b4e9;
+  --series-muted: #c9c5bc; /* 強調しない要素 */
+
+  /* ---- 文字 ---- */
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo,
+    system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-serif: "Hiragino Mincho ProN", "Noto Serif JP", "Yu Mincho", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+  --lh-body: 1.9;
+  --lh-tight: 1.35;
+
+  /* ---- 幅 ---- */
+  --w-prose: 38rem; /* 本文:1行あたり日本語で約36字 */
+  --w-wide: 60rem;
+  --w-max: 80rem;
+
+  /* ---- 余白(8px 基準) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* ---- 形・影・動き ---- */
+  --radius: 6px;
+  --radius-pill: 999px; /* ボタンなどの丸み */
+  --border-width: 1px;
+  --border-strong: 1px solid var(--color-border);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.06);
+  --duration: 400ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: var(--ease); /* 位置が動くアニメーション(点の移動など) */
+
+  /* ---- 重なり順 ---- */
+  --z-sticky: 10;
+  --z-overlay: 100;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration: 0ms;
+  }
+}
+
+/* 画面には表示せず、スクリーンリーダーにだけ読ませる */
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

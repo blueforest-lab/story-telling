@@ -1,0 +1,46 @@
+/* カタログの実例で使う、説明用の見た目 */
+.pad {
+  padding: var(--space-5);
+}
+.box {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-fg);
+  padding: var(--space-3);
+  text-align: center;
+  font-size: var(--fs-sm);
+  margin-top: var(--space-2);
+}
+.button {
+  font: inherit;
+  font-size: var(--fs-xs);
+  margin-bottom: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-fg);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.stage {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  color: #fff;
+  border: 3px solid var(--color-fg);
+  text-align: center;
+  transition: background-color var(--duration) var(--ease);
+}
+.track {
+  width: min(100%, 30rem);
+  height: 16px;
+  border: 3px solid var(--color-fg);
+  background: var(--color-surface);
+}
+.fill {
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left;
+}
+.pct {
+  margin-top: var(--space-4);
+  font-size: var(--fs-2xl);
+}

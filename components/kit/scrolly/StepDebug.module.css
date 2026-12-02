@@ -1,0 +1,21 @@
+.line {
+  position: fixed;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed magenta;
+  z-index: var(--z-overlay);
+  pointer-events: none;
+}
+.panel {
+  position: fixed;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: var(--z-overlay);
+  background: magenta;
+  color: white;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+  padding: var(--space-2) var(--space-3);
+  pointer-events: none;
+}

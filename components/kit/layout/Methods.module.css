@@ -1,0 +1,36 @@
+.methods {
+  max-width: var(--w-prose);
+  margin: var(--space-8) auto 0;
+  padding: var(--space-6) var(--gutter) 0;
+  box-sizing: content-box;
+  border-top: var(--border-width) solid var(--color-border);
+  font-size: var(--fs-sm);
+  color: var(--color-fg-muted);
+  line-height: 1.8;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--color-fg);
+  margin-bottom: var(--space-4);
+}
+.sub {
+  font-size: var(--fs-base);
+  color: var(--color-fg);
+  margin: var(--space-5) 0 var(--space-2);
+}
+.body :global(p + p) {
+  margin-top: 1em;
+}
+.sources {
+  padding-left: 1.4em;
+}
+.sources li + li {
+  margin-top: var(--space-2);
+}
+.sources a {
+  color: var(--color-link);
+}
+.note {
+  color: var(--color-fg-subtle);
+}

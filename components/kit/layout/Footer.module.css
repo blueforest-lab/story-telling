@@ -1,0 +1,17 @@
+.footer {
+  margin-top: var(--space-9);
+  padding: var(--space-7) var(--gutter);
+  background: var(--color-panel);
+  border-top: var(--border-width) solid var(--color-border);
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+}
+.inner {
+  max-width: var(--w-prose);
+  margin: 0 auto;
+  display: grid;
+  gap: var(--space-6);
+}
+.copy {
+  color: var(--color-fg-subtle);
+}

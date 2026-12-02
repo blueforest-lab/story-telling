@@ -1,0 +1,15 @@
+.byline {
+  margin-top: var(--space-6);
+  font-size: var(--fs-sm);
+  color: var(--color-fg-muted);
+  line-height: 1.6;
+}
+.byline[data-align="center"] {
+  text-align: center;
+}
+.authors {
+  color: var(--color-fg);
+}
+.authors a {
+  color: inherit;
+}
