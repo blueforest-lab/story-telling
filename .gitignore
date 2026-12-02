@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 3Dトイレの配信用モデルは、掲載できるデータを各環境で配置する
+/public/toilet-3d/model/

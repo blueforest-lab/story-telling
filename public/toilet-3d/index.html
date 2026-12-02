@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>車いす対応トイレの3Dモデル</title>
+  <link rel="stylesheet" href="./viewer.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <main class="viewer" aria-label="車いす対応トイレの3Dモデル">
+    <div id="stage"></div>
+    <p id="status" role="status">3Dモデルを読み込んでいます。</p>
+    <fieldset id="controls" aria-label="3Dモデルの操作" disabled>
+      <button id="zoom-in" type="button">拡大</button>
+      <button id="zoom-out" type="button">縮小</button>
+      <button id="reset" type="button">全体表示</button>
+    </fieldset>
+    <p id="instructions">ドラッグまたは矢印キーで回転</p>
+  </main>
+</body>
+</html>

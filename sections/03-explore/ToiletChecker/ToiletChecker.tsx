@@ -15,6 +15,7 @@ import {
   type Hotspot,
   type StoryData,
 } from "@/data/story";
+import { toilet3D } from "../data";
 import styles from "./ToiletChecker.module.css";
 
 // 見取り図の大きさ（ドット）。data/story.ts の x, y はこの大きさが基準
@@ -24,14 +25,18 @@ const H = 75;
 type Props = {
   explore?: StoryData["explore"];
   hotspots?: Hotspot[];
+  show3D?: boolean;
 };
 
 export default function ToiletChecker({
   explore = defaultExplore,
   hotspots = defaultHotspots,
+  show3D = false,
 }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [foundIds, setFoundIds] = useState<string[]>([]);
+  const [view, setView] = useState<"plan" | "3d">("plan");
+  const is3D = show3D && view === "3d";
 
   const selected = hotspots.find((h) => h.id === selectedId);
 
@@ -43,32 +48,49 @@ export default function ToiletChecker({
   }
 
   return (
-    <section className={styles.wrapper} aria-labelledby="checker-title">
+    <section id="toilet-explorer" className={styles.wrapper} aria-labelledby="checker-title">
       <h2 id="checker-title" className={styles.heading}>
         {explore.title}
       </h2>
-      <p className={styles.intro}>{explore.intro}</p>
+      <p className={styles.intro}>{is3D ? toilet3D.intro : explore.intro}</p>
+
+      {show3D && (
+        <div className={styles.viewSwitcher} role="group" aria-label="トイレの表示方法">
+          <button type="button" aria-pressed={!is3D} onClick={() => setView("plan")}>
+            見取り図
+          </button>
+          <button type="button" aria-pressed={is3D} onClick={() => setView("3d")}>
+            3Dで見る
+          </button>
+        </div>
+      )}
 
       <div className={styles.layout}>
-        {/* ---------- 見取り図 ---------- */}
-        <div className={styles.map}>
-          <FloorPlan />
+        <div className={is3D ? styles.viewer : styles.map}>
+          {is3D ? (
+            <figure>
+              {/* 表示を選んだときだけ iframe を作り、モデルを読み込みます。 */}
+              <iframe className={styles.frame} src="/toilet-3d/index.html" title={toilet3D.title} />
+              <figcaption className={styles.modelNote}>{toilet3D.note}</figcaption>
+            </figure>
+          ) : <FloorPlan />}
 
-          {/* ボタンは SVG の上に、HTML の <button> として重ねている（キーボードでも押せる） */}
-          {hotspots.map((h, i) => (
-            <button
-              key={h.id}
-              type="button"
-              className={styles.spot}
-              style={{ left: `${(h.x / W) * 100}%`, top: `${(h.y / H) * 100}%` }}
-              data-found={foundIds.includes(h.id)}
-              aria-pressed={selectedId === h.id}
-              aria-label={h.label}
-              onClick={() => handleClick(h.id)}
-            >
-              {i + 1}
-            </button>
-          ))}
+          <div className={is3D ? styles.spotList : undefined}>
+            {hotspots.map((h, i) => (
+              <button
+                key={h.id}
+                type="button"
+                className={is3D ? styles.listSpot : styles.spot}
+                style={is3D ? undefined : { left: `${(h.x / W) * 100}%`, top: `${(h.y / H) * 100}%` }}
+                data-found={foundIds.includes(h.id)}
+                aria-pressed={selectedId === h.id}
+                aria-label={is3D ? undefined : h.label}
+                onClick={() => handleClick(h.id)}
+              >
+                {is3D ? h.label : i + 1}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* ---------- 説明パネル ---------- */}
@@ -89,7 +111,11 @@ export default function ToiletChecker({
               </dl>
             </>
           ) : (
-            <p className={styles.placeholder}>図の中の番号を押すと、ここに説明が出ます。</p>
+            <p className={styles.placeholder}>
+              {is3D
+                ? "設備のボタンを押すと、物語のトイレでの困りごとと改善案が出ます。"
+                : "図の中の番号を押すと、ここに説明が出ます。"}
+            </p>
           )}
         </div>
       </div>

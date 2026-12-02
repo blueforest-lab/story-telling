@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 配布元のコードをそのまま同梱するため、プロジェクトのルールは適用しない。
+    "public/toilet-3d/vendor/**",
   ]),
 ]);
 

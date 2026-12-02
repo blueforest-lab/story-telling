@@ -41,7 +41,11 @@ export default async function Home() {
         <DataSection label={story.chapters.data.label} steps={story.dataSteps} />
 
         {/* 3. 体験 */}
-        <ToiletChecker explore={story.explore} hotspots={story.hotspots} />
+        <ToiletChecker
+          explore={story.explore}
+          hotspots={story.hotspots}
+          show3D={process.env.TOILET_3D_ENABLED === "1"}
+        />
 
         {/* 4. おわりに */}
         <Ending ending={story.ending} credits={story.credits} />
