@@ -20,6 +20,7 @@
   --color-accent-light: #f6c3b5;
   --color-accent-text: #b8452c; /* 文字に使うアクセント色（白い背景でも読みやすい濃さ） */
   --color-teal: #2a9d8f; /* 2つ目のアクセント */
+  --color-teal-text: #1d7066; /* 文字やボタン背景に使う青緑（白地・白文字で 4.5:1 以上） */
   --color-alert: #d62f2f; /* 「使用中」など */
   --color-muted: #c7c0b4; /* 目立たせないグラフの色 */
   --color-dim-text: #767676; /* まだ読んでいない段落の文字（白い背景で 4.5:1 ぎりぎりの薄さ） */
