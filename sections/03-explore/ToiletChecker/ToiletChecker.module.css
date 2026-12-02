@@ -12,8 +12,48 @@
 
 .intro {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   color: var(--color-subtle);
+}
+
+/* ---------- 改善前 / 改善後の切り替えボタン ---------- */
+.modeSwitch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.modeButton {
+  padding: 0.55rem 1.2rem;
+  border: 3px solid var(--color-ink);
+  background: var(--color-card);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: translate 0.12s steps(2), background-color 0.12s steps(2);
+}
+
+.modeButton:hover {
+  translate: -1px -1px;
+}
+
+.modeButton:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.modeButton[data-mode="before"][aria-pressed="true"] {
+  background: var(--color-accent-text);
+  color: #ffffff;
+}
+
+.modeButton[data-mode="after"][aria-pressed="true"] {
+  background: var(--color-teal-text);
+  color: #ffffff;
 }
 
 /* スマホ：縦に並ぶ ／ PC：横に並ぶ */
@@ -67,8 +107,12 @@
   outline-offset: 3px;
 }
 
+.spot[data-mode="after"]:not([aria-pressed="true"]) {
+  background: var(--color-teal-text);
+}
+
 .spot[data-found="true"] {
-  background: var(--color-teal);
+  background: var(--color-teal-text);
 }
 
 .spot[aria-pressed="true"] {
@@ -85,16 +129,48 @@
   min-height: 14rem;
 }
 
+.panelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.modeBadge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border: 2px solid var(--color-ink);
+  font-size: 0.85rem;
+  color: #ffffff;
+}
+
+.modeBadge[data-mode="before"] {
+  background: var(--color-accent-text);
+}
+
+.modeBadge[data-mode="after"] {
+  background: var(--color-teal-text);
+}
+
 .counter {
   font-size: 0.9rem;
   color: var(--color-subtle);
-  margin-bottom: 1rem;
 }
 
 .counter strong {
   font-weight: 400;
   font-size: 1.4rem;
   color: var(--color-accent-text);
+}
+
+.modeSummary {
+  font-size: 0.9rem;
+  color: var(--color-subtle);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 2px solid var(--color-muted);
 }
 
 .panelTitle {
@@ -106,6 +182,10 @@
   font-size: 0.85rem;
   color: var(--color-accent-text);
   margin-top: 0.75rem;
+}
+
+.detail dt[data-kind="after"] {
+  color: var(--color-teal-text);
 }
 
 .detail dd {
