@@ -80,7 +80,7 @@ flowchart LR
     B -->|"設備名のボタン"| C
 ```
 
-1. 掲載できるテクスチャ付きモデルを用意します。配信用の `toilet.obj`（UV付き）と `toilet.jpg`（テクスチャ1枚）を `public/toilet-3d/model/` に配置します。このフォルダはGitの追跡対象外です。
+1. [3Dトイレの試行記録とモデル配布](https://github.com/blueforest-lab/toilet-map/releases/tag/v0.1.0) から `kiri-engine.zip` を取得します。展開した `model/kiri-engine/` の `3DModel.obj` と `3DModel.jpg` をそれぞれ `toilet.obj`、`toilet.jpg` として `public/toilet-3d/model/` にコピーします。このフォルダはGitの追跡対象外です。ダウンロードには配布リポジトリの閲覧権限が必要です。
 2. `.env.local` に `TOILET_3D_ENABLED=1` を追加し、`npm run dev` を起動し直します。配信する場合は、モデルの配置と設定をビルド前に行います。
 3. [本編の探索パート](http://localhost:3000/#toilet-explorer)で「3Dで見る」を押します。読み込めない場合は「見取り図」に戻り、設備の説明を読めます。
 
