@@ -45,6 +45,21 @@
   margin-bottom: 2rem;
 }
 
+/* 2枚の画像を横に並べるコンテナ */
+.artRow {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+/* artRow の中の各画像 */
+.artImage {
+  width: min(45%, 200px);
+  height: auto;
+}
+
 .signText {
   fill: #ffffff;
   font-family: var(--font-pixel);
