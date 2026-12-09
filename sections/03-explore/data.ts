@@ -10,6 +10,34 @@ export const explore = {
   intro: "ユナが入ったトイレを上から見た図です。丸いボタンを押してみてください。",
 };
 
+/** 見取り図の切り替えモード（before: 改善前 / after: 改善後） */
+export type ExploreMode = "before" | "after";
+
+/** 改善前・改善後それぞれのボタン表示と説明文 */
+export const exploreModes: Record<
+  ExploreMode,
+  { label: string; badge: string; summary: string }
+> = {
+  before: {
+    label: "改善前（いま）",
+    badge: "改善前",
+    summary: "使いにくいところが5つあります。丸い番号を押して確かめましょう。",
+  },
+  after: {
+    label: "改善後（こうなる）",
+    badge: "改善後",
+    summary: "5つの工夫をすべて取り入れた状態です。図の変化を見比べてみましょう。",
+  },
+};
+
+/** 探索パート内で使う見出し・ラベル（コンポーネントに直接文字を書かないため） */
+export const exploreLabels = {
+  switchGroupLabel: "改善前と改善後の切り替え",
+  beforeHeading: "こまったこと",
+  afterHeading: "こうすれば使いやすい",
+  placeholder: "図の中の番号を押すと、ここに説明が出ます。",
+};
+
 /* 図の上に置く番号ボタン
  * x, y はトイレの見取り図（横100×縦75ドット）の中の位置です。
  */

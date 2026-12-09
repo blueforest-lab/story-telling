@@ -17,11 +17,28 @@
 import { hero } from "@/sections/00-hero/data";
 import { storySteps, type SceneName, type StoryStep } from "@/sections/01-story/data";
 import { dataSteps, type BarItem, type DataStep } from "@/sections/02-data/data";
-import { explore, hotspots, type Hotspot } from "@/sections/03-explore/data";
+import {
+  explore,
+  exploreLabels,
+  exploreModes,
+  hotspots,
+  type ExploreMode,
+  type Hotspot,
+} from "@/sections/03-explore/data";
 import { ending, credits } from "@/sections/04-ending/data";
 
-export { hero, storySteps, dataSteps, explore, hotspots, ending, credits };
-export type { SceneName, StoryStep, BarItem, DataStep, Hotspot };
+export {
+  hero,
+  storySteps,
+  dataSteps,
+  explore,
+  exploreLabels,
+  exploreModes,
+  hotspots,
+  ending,
+  credits,
+};
+export type { SceneName, StoryStep, BarItem, DataStep, ExploreMode, Hotspot };
 
 /* ---------- 章の見出し ----------
  * title は画面に出る見出し、label は読み上げソフト向けのセクション名です。
