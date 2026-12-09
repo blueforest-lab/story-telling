@@ -15,6 +15,8 @@ type Props = {
 };
 
 export default function StorySection({ label = defaultChapters.story.label, steps = defaultStorySteps }: Props) {
+  if (steps.length === 0) return null;
+
   return (
     <Scrolly label={label} graphic={({ step }) => <Stage step={steps[step] ?? steps[0]} />}>
       {steps.map((s, i) => (

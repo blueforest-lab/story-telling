@@ -34,7 +34,11 @@ export default function DataBars({ data }: { data: DataStep }) {
         ))}
       </ul>
 
-      <p className={styles.note}>{data.note ?? "※ 仮の数字です"}</p>
+      {data.note !== undefined ? (
+        data.note && <p className={styles.note}>{data.note}</p>
+      ) : (
+        <p className={styles.note}>※ 仮の数字です</p>
+      )}
     </figure>
   );
 }

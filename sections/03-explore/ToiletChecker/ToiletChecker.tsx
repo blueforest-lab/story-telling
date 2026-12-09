@@ -43,11 +43,16 @@ export default function ToiletChecker({
   }
 
   return (
-    <section className={styles.wrapper} aria-labelledby="checker-title">
-      <h2 id="checker-title" className={styles.heading}>
-        {explore.title}
-      </h2>
-      <p className={styles.intro}>{explore.intro}</p>
+    <section
+      className={styles.wrapper}
+      aria-labelledby={explore.title ? "checker-title" : undefined}
+    >
+      {explore.title && (
+        <h2 id="checker-title" className={styles.heading}>
+          {explore.title}
+        </h2>
+      )}
+      {explore.intro && <p className={styles.intro}>{explore.intro}</p>}
 
       <div className={styles.layout}>
         {/* ---------- 見取り図 ---------- */}

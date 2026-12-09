@@ -50,12 +50,14 @@ export default async function Home() {
   );
 }
 
-/** 章の区切りに出す見出し */
+/** 章の区切りに出す見出し（番号・見出しともに空なら表示しない） */
 function ChapterTitle({ number, title }: { number: string; title: string }) {
+  if (!number && !title) return null;
+
   return (
     <div className="chapter">
-      <span className="chapter-number">Chapter {number}</span>
-      <h2 className="chapter-title">{title}</h2>
+      {number && <span className="chapter-number">Chapter {number}</span>}
+      {title && <h2 className="chapter-title">{title}</h2>}
     </div>
   );
 }
