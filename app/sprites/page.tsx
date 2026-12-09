@@ -6,7 +6,7 @@
  * このページは公開サイトの本編からはリンクしていません（制作用の道具です）。
  */
 import type { Metadata } from "next";
-import PixelSprite from "@/components/PixelSprite";
+import PixelSprite from "@/components/pixel/PixelSprite";
 import * as sprites from "@/data/sprites";
 import styles from "./page.module.css";
 

@@ -1,0 +1,98 @@
+/*
+ * レイアウトの考え方
+ *   right / left :PC で、文章と図を左右に並べる。図は position: sticky で画面に貼りつく
+ *   top          :スマホで、上に図を固定し、その下を文章カードが流れて図の下にもぐる
+ *   overlay      :図を画面いっぱいに固定し、その上を文章カードが流れる
+ */
+.scrolly {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: var(--space-6) auto;
+}
+.graphic {
+  min-width: 0;
+}
+.steps {
+  min-width: 0;
+}
+
+/* ---------- PC:左右に並べる ---------- */
+.scrolly[data-layout="right"],
+.scrolly[data-layout="left"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: var(--space-6);
+  max-width: 75rem;
+  padding: 0 var(--space-6);
+}
+.scrolly[data-layout="right"] .graphic {
+  grid-area: 1 / 2;
+}
+.scrolly[data-layout="right"] .steps {
+  grid-area: 1 / 1;
+}
+.scrolly[data-layout="left"] {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+.scrolly[data-layout="left"] .graphic {
+  grid-area: 1 / 1;
+}
+.scrolly[data-layout="left"] .steps {
+  grid-area: 1 / 2;
+}
+.scrolly[data-layout="right"] .sticky,
+.scrolly[data-layout="left"] .sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scrolly[data-layout="right"] .steps,
+.scrolly[data-layout="left"] .steps {
+  padding: 30vh 0 40vh;
+}
+
+/* ---------- スマホ:上に図を固定 ---------- */
+.scrolly[data-layout="top"] .graphic {
+  position: sticky;
+  top: 0;
+  z-index: 1; /* 文章カードより手前(カードが図の下にもぐる) */
+  background: var(--color-bg);
+}
+.scrolly[data-layout="top"] .sticky {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4) var(--space-5) var(--space-5) var(--space-4);
+}
+.scrolly[data-layout="top"] .steps {
+  padding: 10svh var(--space-4) 50svh;
+}
+
+/* ---------- 図の上を文章が流れる ---------- */
+.scrolly[data-layout="overlay"] > *,
+.scrolly[data-layout="center"] > * {
+  grid-area: 1 / 1;
+}
+.scrolly[data-layout="overlay"] .sticky,
+.scrolly[data-layout="center"] .sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--gutter);
+}
+.scrolly[data-layout="overlay"] .steps,
+.scrolly[data-layout="center"] .steps {
+  position: relative;
+  z-index: 1;
+  padding: 50svh var(--gutter);
+  pointer-events: none;
+}
+.scrolly[data-layout="overlay"] .steps :global([data-kit-card]),
+.scrolly[data-layout="center"] .steps :global([data-kit-card]) {
+  pointer-events: auto;
+}

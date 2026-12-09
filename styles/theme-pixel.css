@@ -1,0 +1,60 @@
+/*
+ * ドット絵テーマ
+ * ------------------------------------------------------------
+ * キットの部品(components/kit/)を、このサイトのドット絵スタイルに合わせるための上書きです。
+ * 元になる色は app/globals.css の変数(--color-ink など)です。
+ * ルールの詳細は docs/04_デザインガイド.md を参照。
+ *
+ *   - 角丸なし(--radius: 0)
+ *   - 影はぼかさず、ずらすだけ(--pixel-shadow)
+ *   - ふちは太い線
+ *   - 文字はドットフォント
+ *   - 動きはカクカク(steps)
+ */
+:root {
+  /* ---- 色(globals.css の色に合わせる) ---- */
+  --color-surface: var(--color-card);
+  --color-fg: var(--color-ink);
+  --color-fg-muted: var(--color-subtle);
+  --color-fg-subtle: var(--color-dim-text);
+  --color-border: #d8d0c2;
+  --color-accent-strong: var(--color-accent-text);
+  --color-link: var(--color-accent-text);
+  --color-focus: var(--color-teal);
+  --color-panel: #f3ece0;
+
+  /* ---- 系列色(ドット絵の色に合わせ、見分けやすい組み合わせ) ---- */
+  --series-1: var(--color-accent); /* 朱 */
+  --series-2: var(--color-teal); /* 青緑 */
+  --series-3: #3d5a98; /* 藍 */
+  --series-4: #d9a21b; /* からし */
+  --series-5: #9c5a9a; /* すみれ */
+  --series-6: #6f8a2e; /* 草 */
+  --series-muted: var(--color-muted);
+
+  /* ---- 文字 ---- */
+  --font-body: var(--font-pixel);
+  --font-display: var(--font-pixel);
+  --font-serif: var(--font-pixel);
+  --weight-bold: 400; /* ドットフォントは太字にしないほうがきれい */
+  --weight-heavy: 400;
+  --lh-body: 1.9;
+
+  /* ---- 形・影・動き ---- */
+  --radius: 0;
+  --radius-pill: 0;
+  --border-width: 3px;
+  --border-strong: 3px solid var(--color-ink);
+  --shadow: var(--pixel-shadow);
+  --ease: steps(4, end);
+  --ease-move: steps(6, end);
+}
+
+/* スクロールテリングの文章カード:今読んでいる段落に「▶」を付ける(ゲームの会話ウィンドウ風) */
+[data-kit-step][data-active="true"] [data-kit-card] > :first-child::before {
+  content: "▶ ";
+  color: var(--color-accent-text);
+}
+[data-kit-step] [data-kit-card] {
+  border: 3px solid var(--color-ink);
+}

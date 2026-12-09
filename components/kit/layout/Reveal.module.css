@@ -1,0 +1,32 @@
+/* 隠す対象:stagger なしなら全体、ありなら直下の子要素 */
+.reveal[data-armed="true"][data-stagger="false"],
+.reveal[data-armed="true"][data-stagger="true"] > :global(*) {
+  transition:
+    opacity var(--reveal-duration) var(--ease),
+    transform var(--reveal-duration) var(--ease);
+  transition-delay: calc(var(--reveal-delay) + var(--reveal-i, 0) * var(--reveal-stagger));
+}
+.reveal[data-armed="true"][data-shown="false"][data-stagger="false"],
+.reveal[data-armed="true"][data-shown="false"][data-stagger="true"] > :global(*) {
+  opacity: 0;
+}
+.reveal[data-armed="true"][data-shown="false"][data-effect="up"][data-stagger="false"],
+.reveal[data-armed="true"][data-shown="false"][data-effect="up"][data-stagger="true"] > :global(*) {
+  transform: translateY(var(--reveal-distance));
+}
+.reveal[data-armed="true"][data-shown="false"][data-effect="down"][data-stagger="false"],
+.reveal[data-armed="true"][data-shown="false"][data-effect="down"][data-stagger="true"] > :global(*) {
+  transform: translateY(calc(var(--reveal-distance) * -1));
+}
+.reveal[data-armed="true"][data-shown="false"][data-effect="left"][data-stagger="false"],
+.reveal[data-armed="true"][data-shown="false"][data-effect="left"][data-stagger="true"] > :global(*) {
+  transform: translateX(var(--reveal-distance));
+}
+.reveal[data-armed="true"][data-shown="false"][data-effect="right"][data-stagger="false"],
+.reveal[data-armed="true"][data-shown="false"][data-effect="right"][data-stagger="true"] > :global(*) {
+  transform: translateX(calc(var(--reveal-distance) * -1));
+}
+.reveal[data-armed="true"][data-shown="false"][data-effect="scale"][data-stagger="false"],
+.reveal[data-armed="true"][data-shown="false"][data-effect="scale"][data-stagger="true"] > :global(*) {
+  transform: scale(0.94);
+}
