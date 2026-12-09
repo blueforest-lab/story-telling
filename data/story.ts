@@ -71,4 +71,3 @@ export const defaultStoryData: StoryData = {
   ending,
   credits,
 };
-};
