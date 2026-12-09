@@ -14,6 +14,8 @@ type Props = {
 };
 
 export default function DataSection({ label = defaultChapters.data.label, steps = defaultDataSteps }: Props) {
+  if (steps.length === 0) return null;
+
   return (
     <Scrolly label={label} graphic={({ step }) => <DataBars data={steps[step] ?? steps[0]} />}>
       {steps.map((s, i) => (

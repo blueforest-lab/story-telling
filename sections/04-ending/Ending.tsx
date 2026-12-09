@@ -15,10 +15,12 @@ type Props = {
 
 export default function Ending({ ending = defaultEnding, credits = defaultCredits }: Props) {
   return (
-    <section className={styles.ending} aria-labelledby="ending-title">
-      <h2 id="ending-title" className={styles.title}>
-        {ending.title}
-      </h2>
+    <section className={styles.ending} aria-labelledby={ending.title ? "ending-title" : undefined}>
+      {ending.title && (
+        <h2 id="ending-title" className={styles.title}>
+          {ending.title}
+        </h2>
+      )}
 
       {ending.paragraphs.map((text, i) => (
         <p key={`${text}-${i}`} className={styles.paragraph}>
@@ -26,19 +28,25 @@ export default function Ending({ ending = defaultEnding, credits = defaultCredit
         </p>
       ))}
 
-      <div className={styles.box}>
-        <h3 className={styles.boxTitle}>{ending.actionsTitle}</h3>
-        <ul className={styles.actions}>
-          {ending.actions.map((text, i) => (
-            <li key={`${text}-${i}`}>{text}</li>
-          ))}
-        </ul>
-      </div>
+      {(ending.actionsTitle || ending.actions.length > 0) && (
+        <div className={styles.box}>
+          {ending.actionsTitle && <h3 className={styles.boxTitle}>{ending.actionsTitle}</h3>}
+          {ending.actions.length > 0 && (
+            <ul className={styles.actions}>
+              {ending.actions.map((text, i) => (
+                <li key={`${text}-${i}`}>{text}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
-      <footer className={styles.footer}>
-        <p>{credits.note}</p>
-        <p>{credits.madeBy}</p>
-      </footer>
+      {(credits.note || credits.madeBy) && (
+        <footer className={styles.footer}>
+          {credits.note && <p>{credits.note}</p>}
+          {credits.madeBy && <p>{credits.madeBy}</p>}
+        </footer>
+      )}
     </section>
   );
 }

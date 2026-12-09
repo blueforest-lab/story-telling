@@ -11,15 +11,17 @@ export default function Hero({ hero = defaultHero }: { hero?: StoryData["hero"] 
   return (
     <header className={styles.hero}>
       <div className={styles.inner}>
-        <p className={styles.kicker}>{hero.kicker}</p>
-        <h1 className={styles.title}>
-          {hero.title.map((part, i) => (
-            <span key={`${part}-${i}`} className={styles.titlePart}>
-              {part}
-            </span>
-          ))}
-        </h1>
-        <p className={styles.lead}>{hero.lead}</p>
+        {hero.kicker && <p className={styles.kicker}>{hero.kicker}</p>}
+        {hero.title.length > 0 && (
+          <h1 className={styles.title}>
+            {hero.title.map((part, i) => (
+              <span key={`${part}-${i}`} className={styles.titlePart}>
+                {part}
+              </span>
+            ))}
+          </h1>
+        )}
+        {hero.lead && <p className={styles.lead}>{hero.lead}</p>}
 
         {/* ドット絵：横80×縦44ドット */}
         <svg
