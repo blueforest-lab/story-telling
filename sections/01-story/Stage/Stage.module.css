@@ -19,6 +19,11 @@
   opacity: 1;
 }
 
+/* ユナの移動アニメーション（steps(8) でドット絵らしくカクカク動かす） */
+.yuna {
+  transition: transform 0.8s steps(8);
+}
+
 /* ---- 絵の中の文字（ドットフォント） ---- */
 .signText {
   fill: #ffffff;
