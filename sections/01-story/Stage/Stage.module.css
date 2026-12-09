@@ -33,6 +33,14 @@
   text-anchor: middle;
 }
 
+/* ドアの鍵の横にある、小さな「使用中」表示の文字 */
+.lockText {
+  fill: #ffffff;
+  font-family: var(--font-pixel);
+  font-size: 4px;
+  text-anchor: middle;
+}
+
 .clockText {
   fill: var(--color-ink);
   font-family: var(--font-pixel);

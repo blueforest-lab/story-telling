@@ -104,13 +104,24 @@ export default function Stage({ step }: { step: StoryStep }) {
       {/* ========== トイレの前（waiting） ========== */}
       <g className={styles.layer} data-visible={show("waiting")}>
         <Tiles color="#e8eef2" line="#d6e0e6" />
-        {/* ドア */}
+        {/* ドア：車いす対応トイレによくある「引き戸」 */}
         <rect x={92} y={30} width={44} height={70} fill="#8fa3b1" />
         <rect x={95} y={33} width={38} height={67} fill="#c9d6df" />
-        <rect x={128} y={64} width={3} height={6} fill="#8fa3b1" />
-        {/* 「使用中」ランプ */}
-        <rect x={98} y={16} width={32} height={11} fill="#d62f2f" />
-        <text x={114} y={25} className={styles.lampText}>
+        {/* 縦に長い取っ手（引き戸なので、つかんで横に引く形） */}
+        <rect x={128} y={58} width={2} height={14} fill="#8fa3b1" />
+        {/* ドアの上の案内板：青地に車いすマーク ＋「WC」。駅やモールのトイレでよく見る形 */}
+        <rect x={98} y={12} width={32} height={15} fill="#2f6fdc" />
+        <PixelSprite sprite={wheelchairIcon} x={101} y={15} />
+        <text x={120} y={23} className={styles.lampText}>
+          WC
+        </text>
+        {/*
+          「使用中」の表示：鍵の横にある小さな赤い窓（表示錠）。
+          大きな赤ランプだと手術室のように見えるので、実際のトイレと同じ小さな表示にしています。
+        */}
+        <rect x={111} y={60} width={15} height={7} fill="#8fa3b1" />
+        <rect x={112} y={61} width={13} height={5} fill="#d62f2f" />
+        <text x={118} y={65} className={styles.lockText}>
           使用中
         </text>
         {/* 時計：15分ごとに針の向きが変わる */}
@@ -124,24 +135,32 @@ export default function Stage({ step }: { step: StoryStep }) {
       {/* ========== トイレの中（inside） ========== */}
       <g className={styles.layer} data-visible={show("inside")}>
         <Tiles color="#f1f4f6" line="#e1e7eb" />
-        {/* 高すぎる鏡 */}
-        <rect x={12} y={8} width={24} height={20} fill="#8fa3b1" />
-        <rect x={14} y={10} width={20} height={16} fill="#cfe3ee" />
-        <rect x={17} y={13} width={2} height={2} fill="#ffffff" />
-        <rect x={19} y={15} width={2} height={2} fill="#ffffff" />
-        {/* 洗面台 */}
-        <rect x={8} y={50} width={32} height={4} fill="#9aa9b3" />
-        <rect x={20} y={54} width={8} height={10} fill="#c9d6df" />
-        {/* 便器（2倍に拡大して表示） */}
-        <PixelSprite sprite={toiletSprite} x={104} y={FLOOR - 28} scale={2} />
-        {/* 反対側にしかない手すり */}
-        <rect x={146} y={50} width={2} height={30} fill="#8fa3b1" />
-        <rect x={136} y={78} width={12} height={2} fill="#8fa3b1" />
+        {/*
+          大きさの目安：ユナ（座った姿）は32ドットの高さ。1ドット ≒ 4cm として、
+          洗面台・便器・手すりを、ユナと同じ縮尺でそろえています。
+        */}
+        {/* 高すぎる鏡：いちばん下（y=62）が、ユナの頭のてっぺん（y=68）より上にある */}
+        <rect x={12} y={42} width={24} height={20} fill="#8fa3b1" />
+        <rect x={14} y={44} width={20} height={16} fill="#cfe3ee" />
+        <rect x={17} y={47} width={2} height={2} fill="#ffffff" />
+        <rect x={19} y={49} width={2} height={2} fill="#ffffff" />
+        {/* 洗面台：天板の高さは床から約18ドット（≒ 72cm）。車いすでも使える高さ */}
+        <rect x={8} y={80} width={32} height={3} fill="#9aa9b3" />
+        <rect x={14} y={83} width={20} height={3} fill="#c9d6df" />
+        <rect x={22} y={86} width={2} height={6} fill="#9aa9b3" />
+        {/* 蛇口 */}
+        <rect x={30} y={76} width={2} height={4} fill="#9aa9b3" />
+        <rect x={26} y={76} width={4} height={2} fill="#9aa9b3" />
+        {/* 便器：拡大せず、そのままの大きさ（18×20ドット）で置く */}
+        <PixelSprite sprite={toiletSprite} x={112} y={FLOOR - toiletSprite.length} />
+        {/* 反対側にしかない手すり：横の棒は便座より少し上（床から約19ドット） */}
+        <rect x={142} y={58} width={2} height={25} fill="#8fa3b1" />
+        <rect x={132} y={81} width={12} height={2} fill="#8fa3b1" />
         {/* 「?」マーク */}
-        <text x={24} y={44} className={styles.question}>
+        <text x={44} y={56} className={styles.question}>
           ?
         </text>
-        <text x={150} y={50} className={styles.question}>
+        <text x={146} y={54} className={styles.question}>
           ?
         </text>
       </g>

@@ -128,22 +128,35 @@ export const personSprite = [
   "..kkk..kkk..",
 ];
 
-/* ---------- 便器（横から見た形・15×14ドット） ---------- */
+/* ---------- 便器（横から見た形・18×20ドット） ----------
+ * ユナ（座った姿で32ドット）と同じ縮尺にしています。目安は 1ドット ≒ 4cm。
+ *   ・高さ全体 20ドット ≒ 80cm（タンクのいちばん上）
+ *   ・便座の高さ 13ドット ≒ 50cm（車いすの座面とほぼ同じ高さ）
+ *   ・前後の長さ 18ドット ≒ 70cm
+ * 拡大（scale）せずに、そのままの大きさで使います。
+ * 向き：左側が便座（ユナが近づく側）、右側がタンクです。
+ */
 export const toiletSprite = [
-  "GGGGGG.........",
-  "GggggG.........",
-  "GggggG.........",
-  "GggggG.........",
-  "GggggG.........",
-  "GggggGGGGGGGG..",
-  "GgggggggggggggG",
-  ".GgggggggggggG.",
-  "..GggggggggGG..",
-  "...GggggggG....",
-  "....GggggG.....",
-  "....GggggG.....",
-  "....GggggG.....",
-  "...GGGGGGGG....",
+  "...........GGGGGGG",
+  "...........GgggggG",
+  "...........GgggggG",
+  "...........GgggggG",
+  "...........GgggggG",
+  "...........GgggggG",
+  "...........GgggggG",
+  ".GGGGGGGGGGGgggggG",
+  "GggggggggggggggggG",
+  "GggggggggggggggggG",
+  ".GggggggggggggggG.",
+  "..GGgggggggggggG..",
+  "....GgggggggggG...",
+  "......GggggggG....",
+  "......GggggggG....",
+  "......GggggggG....",
+  "......GggggggG....",
+  "......GggggggG....",
+  ".....GGGGGGGGGG...",
+  ".....GGGGGGGGGG...",
 ];
 
 /* ---------- 時計のわく（15×15ドット）。針は別に描く ---------- */
