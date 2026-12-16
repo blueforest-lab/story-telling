@@ -155,12 +155,12 @@ export default function Stage({ step }: { step: StoryStep }) {
       <rect y={FLOOR} width={W} height={1} fill="#b8aa95" />
 
       {/* ========== ユナ（全場面共通・場面に合わせて動く） ========== */}
-      {/* yuna.jpg をドット絵の代わりに SVG <image> タグで表示し、CSS transition で移動させる */}
+      {/* 背景透過した yuna.png を SVG <image> タグで表示し、CSS transition で移動させる */}
       <g
         className={styles.yuna}
         style={{ transform: `translate(${mina.x}px, ${FLOOR - YUNA_H}px)` }}
       >
-        <image href="/yuna.jpg" width={YUNA_W} height={YUNA_H} />
+        <image href="/yuna.png" width={YUNA_W} height={YUNA_H} />
       </g>
     </svg>
   );
