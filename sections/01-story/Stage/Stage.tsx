@@ -15,9 +15,9 @@ import { clockSprite, personSprite, toiletSprite, wheelchairIcon } from "@/data/
 import PixelSprite from "@/components/pixel/PixelSprite";
 import styles from "./Stage.module.css";
 
-// ユナ画像の表示サイズ（ドット単位）
-const YUNA_W = 28; // 横幅
-const YUNA_H = 36; // 縦幅（床に合わせて調整）
+// ユナ画像の表示サイズ（ドット単位・トリミング後の縦横比 477:657 に合わせた整数）
+const YUNA_W = 24; // 横幅
+const YUNA_H = 33; // 縦幅（床に合わせて調整）
 
 const W = 160; // キャンバスの横幅（ドット）
 const H = 120; // キャンバスの高さ（ドット）
@@ -125,21 +125,21 @@ export default function Stage({ step }: { step: StoryStep }) {
       {/* ========== トイレの中（inside） ========== */}
       <g className={styles.layer} data-visible={show("inside")}>
         <Tiles color="#f1f4f6" line="#e1e7eb" />
-        {/* 高すぎる鏡 */}
-        <rect x={12} y={8} width={24} height={20} fill="#8fa3b1" />
-        <rect x={14} y={10} width={20} height={16} fill="#cfe3ee" />
-        <rect x={17} y={13} width={2} height={2} fill="#ffffff" />
-        <rect x={19} y={15} width={2} height={2} fill="#ffffff" />
+        {/* 高すぎる鏡（縦長にして高さを整えつつ、ユナの頭 y=67 より上に配置） */}
+        <rect x={12} y={24} width={24} height={40} fill="#8fa3b1" />
+        <rect x={14} y={26} width={20} height={36} fill="#cfe3ee" />
+        <rect x={17} y={30} width={2} height={2} fill="#ffffff" />
+        <rect x={19} y={32} width={2} height={2} fill="#ffffff" />
         {/* 洗面台 */}
-        <rect x={8} y={50} width={32} height={4} fill="#9aa9b3" />
-        <rect x={20} y={54} width={8} height={10} fill="#c9d6df" />
-        {/* 便器（2倍に拡大して表示） */}
-        <PixelSprite sprite={toiletSprite} x={104} y={FLOOR - 28} scale={2} />
+        <rect x={8} y={78} width={32} height={4} fill="#9aa9b3" />
+        <rect x={20} y={82} width={8} height={12} fill="#c9d6df" />
+        {/* 便器（ユナと同じ1ドット単位で表示） */}
+        <PixelSprite sprite={toiletSprite} x={108} y={FLOOR - toiletSprite.length} />
         {/* 反対側にしかない手すり */}
         <rect x={146} y={50} width={2} height={30} fill="#8fa3b1" />
         <rect x={136} y={78} width={12} height={2} fill="#8fa3b1" />
         {/* 「?」マーク */}
-        <text x={24} y={44} className={styles.question}>
+        <text x={24} y={76} className={styles.question}>
           ?
         </text>
         <text x={150} y={50} className={styles.question}>

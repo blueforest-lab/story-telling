@@ -54,9 +54,14 @@
   margin-bottom: 2rem;
 }
 
-/* artRow の中の各画像 */
-.artImage {
-  width: min(45%, 200px);
+/* artRow の中のユナとトイレ（人物に対して建物が自然な大きさになる比率） */
+.yunaImage {
+  width: min(24%, 110px);
+  height: auto;
+}
+
+.toiletImage {
+  width: min(65%, 295px);
   height: auto;
 }
 

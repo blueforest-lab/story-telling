@@ -20,10 +20,10 @@ export default function Hero({ hero = defaultHero }: { hero?: StoryData["hero"] 
         </h1>
         <p className={styles.lead}>{hero.lead}</p>
 
-        {/* 2枚の画像を横並びで表示（背景透過 PNG） */}
+        {/* 2枚の画像を横並びで表示（人物とトイレの縮尺を合わせて並べる） */}
         <div className={styles.artRow}>
-          <img src="/yuna.png" alt="車いすのユナ" className={styles.artImage} />
-          <img src="/toilet.png" alt="車いす対応トイレ" className={styles.artImage} aria-hidden="true" />
+          <img src="/yuna.png" alt="車いすのユナ" className={styles.yunaImage} />
+          <img src="/toilet.png" alt="車いす対応トイレ" className={styles.toiletImage} aria-hidden="true" />
         </div>
 
         <p className={styles.scroll}>

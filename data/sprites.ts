@@ -128,22 +128,28 @@ export const personSprite = [
   "..kkk..kkk..",
 ];
 
-/* ---------- 便器（横から見た形・15×14ドット） ---------- */
+/* ---------- 便器（横から見た形・21×20ドット・左向き） ---------- */
 export const toiletSprite = [
-  "GGGGGG.........",
-  "GggggG.........",
-  "GggggG.........",
-  "GggggG.........",
-  "GggggG.........",
-  "GggggGGGGGGGG..",
-  "GgggggggggggggG",
-  ".GgggggggggggG.",
-  "..GggggggggGG..",
-  "...GggggggG....",
-  "....GggggG.....",
-  "....GggggG.....",
-  "....GggggG.....",
-  "...GGGGGGGG....",
+  ".............GGGGGGGG",
+  ".............GggggggG",
+  ".............GggggggG",
+  ".............GggggggG",
+  ".............GggggggG",
+  ".............GggggggG",
+  ".............GggggggG",
+  "...GGGGGGGGGGGggggggG",
+  ".GggggggggggggggggggG",
+  "GgggggggggggggggggggG",
+  ".GgggggggggggggggggG.",
+  "..GGggggggggggggggg..",
+  "....GggggggggggggG...",
+  ".....GggggggggggG....",
+  "......GggggggggG.....",
+  ".......GggggggG......",
+  ".......GggggggG......",
+  ".......GggggggG......",
+  ".......GggggggG......",
+  ".....GGGGGGGGGGGG....",
 ];
 
 /* ---------- 時計のわく（15×15ドット）。針は別に描く ---------- */
